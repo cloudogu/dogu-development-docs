@@ -258,7 +258,7 @@ Example:
 
 - "<=0.0.0" - prohibit the selected entity being present
 
-## type [Dogu](<https://github.com/cloudogu/cesapp-lib/blob/main/core/dogu_v2.go#L240-L719>)
+## type [Dogu](<https://github.com/cloudogu/cesapp-lib/blob/main/core/dogu_v2.go#L244-L760>)
 
 Dogu describes properties of a containerized application for the Cloudogu EcoSystem. Besides the meta information and the [OCI container image](https://opencontainers.org/), Dogu describes all necessities for automatic container instantiation, f. i. volumes, dependencies towards other dogus, and much more.
 
@@ -530,14 +530,14 @@ Exposed ports provide a way to route traffic from outside the Cloudogu EcoSystem
 Examples:
 
 ```
-[ { "Type": "tcp", "Container": "2222", "Host":"2222" } ]
+[ { "Type": "tcp", "Container": 2222, "Host": 2222 } ]
 ```
 
 ### ExposedCommands
 
 ExposedCommands defines actions of type [ExposedCommand](#type-exposedcommand) which can be executed in different phases of the dogu lifecycle automatically triggered by a dogu client like the cesapp or the k8s-dogu-operator or manually from an administrative user. This field is optional.
 
-Usually, commands which are automatically triggered by a dogu-client are those in upgrade or service account processes. These commands are: pre-upgrade, post-upgrade, upgrade-notification, service-account-create, service-account-remove
+Usually, commands which are automatically triggered by a dogu-client are those in upgrade or service account processes. These commands are: pre-upgrade, post-upgrade, upgrade-notification, service-account-create, service-account-remove, service-account-rotate
 
 pre-upgrade: This command will be executed during an early stage of an upgrade process from a dogu. A dogu client will mount the pre-upgrade script from the new dogu version in the container of the old still running dogu and executes it. It is mainly used to prepare data migrations (e.g. export a database). Core of the script should be the comparison between the version and to determine if a migration is needed. For this, the dogu client will call the script with the old version as the first and the new version as the second parameter. In addition, it is recommended to set states like "upgrading" or "pre-upgrade done" in the script. This can be very useful because you can use it in the post-upgrade or the regular startup for a waiting functionality.
 
@@ -556,6 +556,20 @@ echo "password: ${PASSWORD}"
 ```
 
 service-account-delete: If a dogu will be deleted the used service account should be deleted too. Because of this, the service account producing dogu (like postgresql) must implement a service-account-delete command. This script will be executed in the deletion process of a dogu. The dogu processing client passes the service account name as the only parameter. In contrast to the service-account-create command the script can output logs because the dogu client won't use any of this data.
+
+service-account-rotate: The service-account-rotate command is optional. It replaces the credentials of an existing service account, e.g. its password, and keeps the account itself (e.g. its database, owner and permissions) unchanged. The dogu client executes it during the upgrade of the service account producing dogu: after the post-upgrade command and while the consuming dogus are stopped, once for every consumer whose service account has not been rotated yet. The client checks the new dogu version for this command, so it is executed as soon as a release of the producing dogu contains it.
+
+The client passes the custom parameters of the service account first (see core.ServiceAccounts), followed by the username of the existing account and the name of the consuming dogu as the last parameter. The username is read from the key "username" which the service-account-create command returned. If the service account has no username, e.g. an OAuth client, an empty argument takes its place, so the username is always the second to last parameter. Each argument is quoted, so it may contain spaces.
+
+If the script succeeds, it prints only the new credentials, in the same "key: value" format as the service-account-create command. The dogu client stores them encrypted in the configuration of the consuming dogu, replacing the old values, and finally marks the service account as rotated in the configuration key sa_password_rotated/<producing dogu> of the consuming dogu. A service account with this marker is not rotated again. Because the command runs in a terminal, stdout and stderr end up in the same output stream: on success, the script must print nothing but the credentials, neither on stdout nor on stderr.
+
+If the script fails, it exits with a non-zero exit code, keeps the old credentials valid and prints no credentials. The dogu client shows its output as error message and repeats the rotation during the next upgrade. The script should not pass credentials as command line arguments, because they would show up in the process list.
+
+Example output:
+
+```
+echo "password: ${PASSWORD}"
+```
 
 Example commands for service accounts:
 
@@ -813,7 +827,7 @@ Examples:
 ]
 ```
 
-## type [EnvironmentVariable](<https://github.com/cloudogu/cesapp-lib/blob/main/core/dogu_v2.go#L156-L159>)
+## type [EnvironmentVariable](<https://github.com/cloudogu/cesapp-lib/blob/main/core/dogu_v2.go#L160-L163>)
 
 EnvironmentVariable struct represents custom parameters that can change the behaviour of a dogu build process
 
@@ -826,7 +840,7 @@ type EnvironmentVariable struct {
 
 
 
-## type [ExposedCommand](<https://github.com/cloudogu/cesapp-lib/blob/main/core/dogu_v2.go#L119-L152>)
+## type [ExposedCommand](<https://github.com/cloudogu/cesapp-lib/blob/main/core/dogu_v2.go#L123-L156>)
 
 ExposedCommand struct represents a command which can be executed inside the dogu
 
@@ -879,15 +893,15 @@ Examples:
 - /resources/create-sa.sh
 - /resources/deletePlugin.sh
 
-## type [ExposedPort](<https://github.com/cloudogu/cesapp-lib/blob/main/core/dogu_v2.go#L80-L107>)
+## type [ExposedPort](<https://github.com/cloudogu/cesapp-lib/blob/main/core/dogu_v2.go#L84-L111>)
 
 ExposedPort struct is used to define ports which are exported to the host.
 
 Example:
 
 ```
-{ "Type": "tcp", "Container": "2222", "Host":"2222" }
-{ "Container": "2222", "Host":"2222" }
+{ "Type": "tcp", "Container": 2222, "Host": 2222 }
+{ "Container": 2222, "Host": 2222 }
 ```
 
 ```go
@@ -930,7 +944,7 @@ Examples:
 - 8080
 - 65535
 
-## type [HealthCheck](<https://github.com/cloudogu/cesapp-lib/blob/main/core/dogu_v2.go#L47-L72>)
+## type [HealthCheck](<https://github.com/cloudogu/cesapp-lib/blob/main/core/dogu_v2.go#L51-L76>)
 
 HealthCheck provide readiness and health checks for the dogu container.
 
@@ -1017,7 +1031,7 @@ RunAsNonRoot indicates that the container must run as a non-root user. The dogu 
 
 ReadOnlyRootFileSystem mounts the container's root filesystem as read-only. The dogu must support accessing the root file system by only reading otherwise the dogu start may fail. This flag is optional and defaults to false.
 
-## type [ServiceAccount](<https://github.com/cloudogu/cesapp-lib/blob/main/core/dogu_v2.go#L175-L193>)
+## type [ServiceAccount](<https://github.com/cloudogu/cesapp-lib/blob/main/core/dogu_v2.go#L179-L197>)
 
 ServiceAccount struct can be used to get access to another dogu.
 
