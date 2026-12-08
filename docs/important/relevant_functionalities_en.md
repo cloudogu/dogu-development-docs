@@ -1414,7 +1414,7 @@ One feature of the Cloudogu EcoSystem is that Dogus can be backed up and restore
 
 When developing a Dogu, care must be taken to ensure that the Dogu continues to function normally after a successful backup and restore operation and that all data and functions are available. To do this, all volumes in the `dogu.json` that contain production data must first be marked with the [NeedsBackup](../core/compendium_en.md#needsbackup) flag. After that the Dogu should be built and filled with test data.
 
-After that, one performs a backup and a restore of the system. The commands [cesapp backup](https://docs.cloudogu.com/de/docs/system-components/cesapp/operations/backup/) and [cesapp restore](https://docs.cloudogu.com/de/docs/system-components/cesapp/operations/restore/) can be used for this.
+After that, one performs a backup and a restore of the system. The commands [cesapp backup](https://classic-docs.cloudogu.com/en/docs/system-components/cesapp/operations/backup/) and [cesapp restore](https://classic-docs.cloudogu.com/en/docs/system-components/cesapp/operations/restore/) can be used for this.
 
 Once all Dogus have been restarted, test whether your own Dogu is running normally and all test data is still available.
 

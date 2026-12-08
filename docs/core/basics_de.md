@@ -1,6 +1,6 @@
 # Einleitung & Basics
 
-Ein Dogu (aus dem Japanischen abgeleitet für „Werkzeug“) stellt eine containerisierte Anwendung im [Cloudogu EcoSystem (CES)](https://docs.cloudogu.com/de/docs/introduction/) zur Verfügung.
+Ein Dogu (aus dem Japanischen abgeleitet für „Werkzeug“) stellt eine containerisierte Anwendung im [Cloudogu EcoSystem (CES)](https://docs.cloudogu.com/de/ecosystem) zur Verfügung.
 Dogus können unterschiedliche Nutzungsaspekte befriedigen, wie z.B. eine Projektverwaltung (gegenüber Benutzenden) oder ein Datenbankmanagementsystem (gegenüber anderen Dogus).
 Daraus schließt sich, dass Dogus mehr können müssen, als mit reinen Docker-Direktiven möglich wäre. Denkt man an die obigen Dogus, ist es unter anderem sinnvoll einen ServiceAccount-Mechanismus für die Kommunikation von 
 der Projektverwaltungssoftware zu dem Datenbankmanagementsystem zu verwenden. Diese und weitere Möglichkeiten bietet das Dogu als Erweiterung zu einem reinen Containerimage.
@@ -23,7 +23,7 @@ Benötigte Entwicklungssoftware:
 
 Dieser Abschnitt stellt unterschiedliche Phasen vor, die ein Dogu im Laufe der Entwicklung, Releases und des Betriebs durchlaufen kann.
 Hierfür ist die Dogu-Orcherstrierungsanwendung `cesapp` zuständig.
-Genauere Hilfen sind in der [cesapp-Dokumentation](https://docs.cloudogu.com/de/docs/system-components/cesapp/operations/detail/) oder in der Kommandobeschreibung auf der Konsole mittels `cesapp --help` zu finden.
+Genauere Hilfen sind in der [cesapp-Dokumentation](https://classic-docs.cloudogu.com/de/docs/system-components/cesapp/operations/detail/) oder in der Kommandobeschreibung auf der Konsole mittels `cesapp --help` zu finden.
 
 <img src="./img/dogu-states.svg">
 
@@ -58,7 +58,7 @@ Dazu werden die folgenden Bestandteile benötigt:
 
 Anschließend muss das Setup des CES auf `http://192.168.56.2:8080` durchgeführt werden. Dabei muss sich ein kostenloser Account
 bei der Platform `myCloudogu` erstellt werden und das Dogu `nginx` im Dogu-Schritt ausgewählt werden.
-Eine detailliertere Beschreibung wie man das Setup durchführt ist im [Quick-Start-Guide des CES](https://docs.cloudogu.com/de/quickstart/) zu finden.
+Eine detailliertere Beschreibung wie man das Setup durchführt ist im [Quick-Start-Guide des CES](https://docs.cloudogu.com/de/ecosystem/operations-manual/quickstart/v/latest/ces_installation) zu finden.
 
 Die IP-Adresse des CES kann sich von der hier angegebenen Adresse `192.168.56.2` unterscheiden. Nach dem Login kann die IP-Adresse der Maschine mit dem Befehl `hostname -I` angezeigt werden. Im Folgenden wird zur Vereinfachung immer die IP-Adresse `192.168.56.2` genannt.
 

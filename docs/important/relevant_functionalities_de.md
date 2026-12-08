@@ -1406,7 +1406,7 @@ Ein Feature des Cloudogu EcoSystems ist, dass Dogus sich über ein zentrales Bac
 
 Bei der Entwicklung eines Dogus ist darauf zu achten, dass das Dogu nach einem erfolgreichen Backup- und Restore-Vorgang weiterhin normal funktioniert und alle Daten und Funktionen vorhanden sind. Dazu müssen zuerst alle Volumes in der `dogu.json`, die Produktivdaten enthalten, mit dem [NeedsBackup](../core/compendium_de.md#needsbackup)-Flag gekennzeichnet werden. Danach sollte das Dogu gebaut und mit Testdaten gefüllt werden.
 
-Anschließend führt man ein Backup und ein Restore des Systems durch. Dazu können die Befehle [cesapp backup](https://docs.cloudogu.com/de/docs/system-components/cesapp/operations/backup/) und [cesapp restore](https://docs.cloudogu.com/de/docs/system-components/cesapp/operations/restore/) genutzt werden.
+Anschließend führt man ein Backup und ein Restore des Systems durch. Dazu können die Befehle [cesapp backup](https://classic-docs.cloudogu.com/de/docs/system-components/cesapp/operations/backup/) und [cesapp restore](https://classic-docs.cloudogu.com/de/docs/system-components/cesapp/operations/restore/) genutzt werden.
 
 Sind alle Dogus wieder hochgefahren, testet man, ob das eigene Dogu normal läuft und alle Testdaten weiterhin vorhanden sind.
 
